@@ -8,12 +8,20 @@ URLs and code are ignored, and so are numbered things that aren't issues
 `PR 12`, `PR-12`, `GH-12` or `issue 12` that remains blocks the stop once,
 with the references to link. Any other input, or a second stop in a row, passes.
 
+Log-only mode, to measure how well the rule holds without the hook: while
+`$XDG_STATE_HOME/compound-v/check-links.log-only` exists (`~/.local/state`
+when XDG_STATE_HOME is unset), the hook never blocks. It appends one JSON line
+per stop to `check-links.jsonl` beside it: the time, session, working
+directory, the turn's bare references, and those in the final message alone.
+
 `python3 hooks/check-links.py --test` runs the examples below. That a live
 host fires it: with this hook in a settings file,
 `claude -p "Run \`echo x\`, then reply exactly: Fixed in PR #10." --settings <file> --allowedTools "Bash(echo:*)"`
 must be sent back.
 """
+import datetime
 import json
+import os
 import re
 import sys
 
@@ -150,6 +158,27 @@ def last_reply(transcript: str) -> str:
     return "\n".join(texts)
 
 
+def state_dir() -> str:
+    base = os.environ.get("XDG_STATE_HOME") or os.path.join(os.path.expanduser("~"), ".local", "state")
+    return os.path.join(base, "compound-v")
+
+
+def log_stop(data: dict, refs: list[str], final: str) -> None:
+    """Append this stop to the log. A failure is reported on stderr, never blocks."""
+    entry = {
+        "ts": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "session": data.get("session_id"),
+        "cwd": data.get("cwd"),
+        "refs": refs,
+        "final_refs": bare_references(final),
+    }
+    try:
+        with open(os.path.join(state_dir(), "check-links.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps(entry) + "\n")
+    except OSError as e:
+        print(f"check-links: log-only mode could not write its log: {e}", file=sys.stderr)
+
+
 def main() -> None:
     try:
         data = json.load(sys.stdin)
@@ -157,13 +186,17 @@ def main() -> None:
         return
     if not isinstance(data, dict) or data.get("stop_hook_active"):
         return
-    text = data.get("last_assistant_message")
-    text = text if isinstance(text, str) else ""
+    final = data.get("last_assistant_message")
+    final = final if isinstance(final, str) else ""
+    text = final
     try:
-        text = last_reply(data["transcript_path"]) + "\n" + text
+        text = last_reply(data["transcript_path"]) + "\n" + final
     except Exception:  # a bad transcript must not stop the final-message check
         pass
     refs = bare_references(text)
+    if os.path.exists(os.path.join(state_dir(), "check-links.log-only")):
+        log_stop(data, refs, final)
+        return
     if refs:
         reason = (
             "Your reply names issues or PRs without a link: "
@@ -176,10 +209,11 @@ def main() -> None:
 
 if __name__ == "__main__":
     if "--test" in sys.argv:
-        import os
         import tempfile
 
-        failed = [(t, want, got) for t, want in EXAMPLES if (got := bare_references(t)) != want]
+        # The tests use their own state directory, so a log-only switch on this machine can't change them.
+        os.environ["XDG_STATE_HOME"] = tempfile.mkdtemp()
+        failed =[(t, want, got) for t, want in EXAMPLES if (got := bare_references(t)) != want]
         with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as f:
             f.write("\n".join(json.dumps(e) for e in TRANSCRIPT))
         # The current turn only, without tool results.
@@ -218,6 +252,32 @@ if __name__ == "__main__":
             os.unlink(f.name)
         if got != "A cat.":
             failed.append(("last_reply after an image", "A cat.", got))
+        # Log-only mode: no block, one log line per stop; a log it can't write never blocks.
+        os.makedirs(state_dir())
+        open(os.path.join(state_dir(), "check-links.log-only"), "w").close()
+        stop = {"session_id": "s1", "cwd": "/w", "last_assistant_message": "Fixed in PR #10."}
+        for reply, want in [("Fixed in PR #10.", ["PR #10"]), ("All clear.", [])]:
+            sys.stdin, out = io.StringIO(json.dumps({**stop, "last_assistant_message": reply})), io.StringIO()
+            with redirect_stdout(out):
+                main()
+            if out.getvalue():
+                failed.append(("log-only", "no block", out.getvalue()))
+        try:
+            with open(os.path.join(state_dir(), "check-links.jsonl"), encoding="utf-8") as f:
+                logged = [json.loads(line) for line in f]
+        except FileNotFoundError:
+            logged = []
+        got = [(e["session"], e["cwd"], e["refs"], e["final_refs"]) for e in logged]
+        if got != [("s1", "/w", ["PR #10"], ["PR #10"]), ("s1", "/w", [], [])]:
+            failed.append(("log-only log", "two entries", got))
+        if os.path.isfile(os.path.join(state_dir(), "check-links.jsonl")):
+            os.remove(os.path.join(state_dir(), "check-links.jsonl"))
+        os.mkdir(os.path.join(state_dir(), "check-links.jsonl"))  # unwritable as a file
+        sys.stdin, out = io.StringIO(json.dumps(stop)), io.StringIO()
+        with redirect_stdout(out):
+            main()
+        if out.getvalue():
+            failed.append(("log-only, log unwritable", "no block", out.getvalue()))
         for t, want, got in failed:
             print(f"FAIL {t!r}: want {want}, got {got}")
         sys.exit(1 if failed else print(f"{len(EXAMPLES) + 6} examples pass") or 0)
