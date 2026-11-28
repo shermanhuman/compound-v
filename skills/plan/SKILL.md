@@ -17,7 +17,7 @@ Before planning a new goal, settle what the user wants, in conversation:
    - the goal in one sentence;
    - who it's for;
    - why now, and what not doing it costs;
-   - **done when**, measurable; the user stories' acceptance tests cover it;
+   - **done when**, measurable: each item shown as `compound-v:plan-review`'s check 6 says, and the stories and steps cite the items they show ("*Done when* 3");
    - **not doing**;
    - for each new layer or component (a skill, a service, a company-specific copy of a general tool), whether something existing already does it;
    - the goal type, and an ETA from past work of the same type and size, or "no history yet" when there's none to measure;
@@ -115,4 +115,5 @@ Run `compound-v:plan-review` with a fresh reviewer and fold its findings in befo
 - Tick each step as it lands, in the plan's home.
 - A revision during the build goes on without a new approval unless it changes the restatement or a decision the user made. Then ask for approval of that revision, with the changed decision shown, hold the work it touches, and carry on with the rest.
 - When reality disagrees with the plan, revise it in its home instead of drifting from it quietly.
+- **Acceptance check.** Before calling the work done, post it in the plan's home: the *Goal* table (`compound-v:review`) across all the goal's PRs, each row's evidence a link a reader can open, with a tally as its verdict ("7 met, 1 not shown"). A `not met` row is fixed, or the restatement revised, first.
 - Finish by saying where to see it working: the preview or command, what to look at, and the edge cases worth trying.

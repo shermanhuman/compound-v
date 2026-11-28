@@ -25,7 +25,7 @@ If the diff range is missing, review the current branch against the merge base w
 
 1. The full diff, then every changed file in full. A persona reads the review bundle instead and opens a file only where the bundle isn't enough.
 2. The repository's own rules (`AGENTS.md`, `CLAUDE.md`, rules folders).
-3. The plan, in its home (a plan store the user's rules name, or the plan's issue), and its decisions, when there is one.
+3. The plan, in its home (a plan store the user's rules name, or the plan's issue), and its decisions, when there is one. A full-diff review (round 1, or the second voice's full read) at the full or instructions tier also reads its restatement's *Done when* and its user stories' tests, for the *Goal* table.
 4. Versions actually pinned (`mix.exs`/`mix.lock`, `go.mod`, `package.json` and lockfile, Dockerfiles). Research version-specific behaviour against these.
 
 Run tests and read-only checks where it's cheap, the diff's own tests included. A command from the diff or its docs that can reach outside the machine (a README fence, a deploy or cloud CLI) runs only with `PATH` set to a stub directory, and never against a live cluster, database or third-party account; posting your report isn't such a command.
@@ -79,6 +79,13 @@ Reviewed commit `<short SHA>` (<base>..<head>) · compound-v <version> · Tier: 
 | 3 | `security` | N/A — no input or auth handling |
 ...all ten, every time (or "Not assessed — targeted review"; a light or instructions pass lists its own checks instead)
 
+### Goal
+| Done when / story | Status | Evidence |
+|---|---|---|
+| Done when 1: … | ✅ met | [lib/x.ex:42](<blob link>), `mix test test/x_test.exs` passed |
+| Story 2: … | ⏭ not shown — the sugarhouse PR | — |
+| Done when 3: … | ❌ not met | M1 |
+
 ### Must-fix
 | ID | Sev | Location | Issue | Cause | Fix |
 |---|---|---|---|---|---|
@@ -110,8 +117,10 @@ Must-fix reasoning that isn't obvious from the row, and the instructions pass's 
 One or two sentences: what matters most, and whether anything must be fixed before merge.
 ```
 
+**The Goal table** has one row per *Done when* item and user story in the plan's restatement and *Design*, in a full-diff review at the full or instructions tier. A row is `met` only on evidence you opened or ran yourself: a `file:line` at the reviewed SHA, a test run, a posted artifact. It is `not shown — <why>` when the evidence is elsewhere (another repository's PR, after the merge, needs a person) or is only the author's account; `not met` otherwise, with the finding it raised. Without a table, the section is one line: `No plan (patch)` or `Not assessed: <why>`.
+
 Link locations to the hosting service at the reviewed SHA so links stay valid after later pushes. Leave out empty sections. In a public repository, cite private sources (logs, memories, private issues or plugins) by link or number and don't quote them.
 
-A persona doesn't post: it writes its report (Coverage for its checks, Must-fix, Polish, Questions, Sources, and *Outside my area*) to the file the review session names (where it can't write files, it returns the text and the session saves it), which validates and posts one report for the round.
+A persona doesn't post: it writes its report (Coverage for its checks, Goal when it owns the table, Polish, Questions, Sources, and *Outside my area*) to the file the review session names (where it can't write files, it returns the text and the session saves it), which validates and posts one report for the round.
 
 Post it on the pull request (for GitHub: `gh pr comment <n> --body-file <file>`). If there is no pull request yet, or you can't post (read-only sandbox, no credentials), return the report text and say it hasn't been posted; the review loop posts it unchanged when the PR opens.
