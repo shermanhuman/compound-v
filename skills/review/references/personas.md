@@ -15,4 +15,6 @@ Each persona runs what its row names on the review bundle: numbered checks from 
 | `instructions` | the instructions pass | | Agent-instruction files, as the review loop's instructions tier lists them | deep |
 | `docs` | 10 `docs`, the light pass | | READMEs, docs, changelogs, comments | standard |
 
+In a round 1, the *Goal* table belongs to `correctness`, or to `instructions` when no code changed; the review session posts it in the round's report.
+
 A persona reports findings only in its own area. A problem it notices elsewhere goes in one line under *Outside my area*, for the persona that owns it.

@@ -14,7 +14,7 @@ List every source you opened in the report's *Sources* section; a search result 
 
 ### 🎯 1. `correctness` — does it do what was asked?
 
-Walk through every step of the plan (in its home, when there is one). Confirm the code delivers each one.
+Walk through every step of the plan (in its home, when there is one). Confirm the code delivers each one. Then fill the report's *Goal* table ([SKILL.md](../SKILL.md)) from the restatement's *Done when* and the user stories: walking the steps can't find a goal no step names. A *Done when* item this change is meant to deliver and doesn't is must-fix `spec-drift`. Code that departs from the plan's *Functions and interfaces* or *Diagram* without a plan revision is `spec-drift` too: must-fix when another component or a story relies on the fact that changed, otherwise polish, fixed by revising the plan.
 Cross-check accepted scope against deferred ideas; a deferred idea is not a missing requirement unless explicitly included in the task.
 Read the repository's own rules (`AGENTS.md`, `CLAUDE.md`, rules folders) — flag any violation. They are non-negotiable.
 Verify return values, status codes, and error types match the contracts defined.
@@ -176,6 +176,7 @@ Run this instead of the ten code checks on `AGENTS.md`, `CLAUDE.md`, rules folde
 11. **Evidence and cost.** For each added or changed rule: its type (guardrail, process or economy), what it prevents or produces, and how it will be measured. Report the always-on characters added or removed, and the total against the host's cap for session-start context.
 12. **History.** Where the user's rules name a rough-edge or feedback log, read its entries for the skill or rule: does the change address them, or bring one back?
 13. **Across plugins.** Search the other installed plugins, rules files and memories for the same rule. It keeps one home; elsewhere a pointer.
+14. **Does what was asked.** Check 1's plan walk, *Goal* table and departure rule, on the instruction text.
 
-The coverage table lists these thirteen, plus the code checks for any code and the light-pass items for any prose in the same diff. Checks 9 and 11 report in Details; check 8 fills the Sources table; check 10 fills Questions for the user.
+The coverage table lists these fourteen, plus the code checks for any code and the light-pass items for any prose in the same diff. Checks 9 and 11 report in Details; check 8 fills the Sources table; check 10 fills Questions for the user.
 
