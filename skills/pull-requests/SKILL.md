@@ -51,5 +51,6 @@ Creating branches, pushing feature branches, and creating or updating PRs are yo
 
 Clean up yourself:
 - Confirm the branch's work is in its base branch, then delete it locally and on the remote, and remove its worktree and scratch trees. Never delete the default branch or the base branch.
+- When it was a goal's last PR, post the goal's acceptance check (`compound-v:plan`'s *Carrying it out*).
 - Close the issues it finished, with a comment linking the PR; say which related issues stay open and why.
 - For a plugin, update its installs where the user's rules say, and confirm the versions. Where a release does the installing, a merge into a candidate branch needs no install.

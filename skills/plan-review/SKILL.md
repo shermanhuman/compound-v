@@ -28,7 +28,7 @@ Read code from the branch new work starts from: the base branch the user's rules
 
 ## Must-fix or polish
 
-- **Must-fix** (⠿ **B** blocker, ⠷ **M** major): the plan as written would produce wrong behaviour, a security problem, data loss, a silent failure, a broken contract between components, or a rollout that fails; or a load-bearing claim is false; or a step's proof can't fail (check 6); or a required deliverable is missing (check 7). Each names its `Cause` from [causes.md](../review/references/causes.md), as in `compound-v:review`.
+- **Must-fix** (⠿ **B** blocker, ⠷ **M** major): the plan as written would produce wrong behaviour, a security problem, data loss, a silent failure, a broken contract between components, or a rollout that fails; or a load-bearing claim is false; or a step's proof can't fail, or nothing shows a *Done when* item (check 6); or a required deliverable is missing (check 7). Each names its `Cause` from [causes.md](../review/references/causes.md), as in `compound-v:review`.
 - **Polish** (⠴ **m** minor, ⠠ **n** nit): everything else.
 
 **The threat model.** A finding that hardens beyond the threat model the plan or brief states (for example cooperative agents acting as the owner) is out of scope, not must-fix.

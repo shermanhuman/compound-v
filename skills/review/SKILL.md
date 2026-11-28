@@ -14,7 +14,7 @@ Whoever launched you should give you:
 - the repository or worktree, and the diff range (`<base SHA>..<head SHA>`)
 - the pull request number, or the issue the work belongs to
 - the round number (round 1 unless told otherwise) and the last finding IDs used on the PR, so yours continue from them; when two reviewers run in the same round, each gets its own starting IDs or a prefix
-- where the decisions live (a decision store the user's rules name, the PR body, the plan's issue, or a file); a reviewer that can't reach the store gets the plan revision and its decisions in the brief
+- where the decisions live (a decision store the user's rules name, the PR body, the plan's issue, or a file); a reviewer that can't reach the store gets the plan revision, its decisions, restatement and stories in the brief
 - optionally, the checks to run instead of all ten: one named check, the *light pass* (prose-only PRs), or the *instructions pass* (agent-instruction files), all in [references/checks.md](references/checks.md)
 - or a **persona** from [references/personas.md](references/personas.md): run only its checks, on the review bundle you were given or forked with
 - for the instructions pass: the hosts the repository targets, and the rough-edge or feedback log the user's rules name
@@ -83,7 +83,7 @@ Reviewed commit `<short SHA>` (<base>..<head>) · compound-v <version> · Tier: 
 | Done when / story | Status | Evidence |
 |---|---|---|
 | Done when 1: … | ✅ met | [lib/x.ex:42](<blob link>), `mix test test/x_test.exs` passed |
-| Story 2: … | ⏭ not shown — the sugarhouse PR | — |
+| Story 2: … | ⏭ not shown — another repository's PR | — |
 | Done when 3: … | ❌ not met | M1 |
 
 ### Must-fix
@@ -117,7 +117,7 @@ Must-fix reasoning that isn't obvious from the row, and the instructions pass's 
 One or two sentences: what matters most, and whether anything must be fixed before merge.
 ```
 
-**The Goal table** has one row per *Done when* item and user story in the plan's restatement and *Design*, in a full-diff review at the full or instructions tier. A row is `met` only on evidence you opened or ran yourself: a `file:line` at the reviewed SHA, a test run, a posted artifact. It is `not shown — <why>` when the evidence is elsewhere (another repository's PR, after the merge, needs a person) or is only the author's account; `not met` otherwise, with the finding it raised. Without a table, the section is one line: `No plan (patch)` or `Not assessed: <why>`.
+**The Goal table** has one row per *Done when* item and user story in the plan's restatement and *Design*, in the reviews *Read first* names, when the plan is in a plan's home (a patch's PR note has none). A row is `met` only on evidence you opened or ran yourself: a `file:line` at the reviewed SHA, a test run, a posted artifact. It is `not shown — <why>` when the evidence is elsewhere (another repository's PR, after the merge, needs a person) or is only the author's account; `not met` otherwise, with the finding it raised. A row the change delivers only part of is judged on its part, and its evidence says where the rest is. Without a table, the section is one line: `No plan (patch)` or `Not assessed: <why>`.
 
 Link locations to the hosting service at the reviewed SHA so links stay valid after later pushes. Leave out empty sections. In a public repository, cite private sources (logs, memories, private issues or plugins) by link or number and don't quote them.
 

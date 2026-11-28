@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Use when the user gives you a new goal, before planning, and whenever you write or revise a plan, including in the host's plan mode. Covers the intent conversation and restatement, goal types, checks before planning, the plan format, and critical and optional questions.
+description: Use when the user gives you a new goal, before planning, whenever you write or revise a plan, including in the host's plan mode, and when finishing a goal. Covers the intent conversation and restatement, goal types, checks before planning, the plan format, and critical and optional questions.
 ---
 
 # Plans
