@@ -45,7 +45,7 @@ You are the reviewer for a later round: fresh, or a review persona forked from t
 
 ## Goal rows
 
-When the earlier round has a *Goal* table (`compound-v:review`), re-check only its rows the fix diff touches, with the same statuses and evidence rule, and leave the rest as they were.
+When the earlier round has a *Goal* table (`compound-v:review`), re-check only its rows the fix diff touches, with the same statuses and evidence rule, and leave the rest as they were. A row is touched when the fix diff changes a line its evidence cites, or text that its *Done when* item or its story's test names; list it even when its status stays the same.
 
 ## New issues the fixes caused
 
