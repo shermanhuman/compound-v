@@ -115,5 +115,5 @@ Run `compound-v:plan-review` with a fresh reviewer and fold its findings in befo
 - Tick each step as it lands, in the plan's home.
 - A revision during the build goes on without a new approval unless it changes the restatement or a decision the user made. Then ask for approval of that revision, with the changed decision shown, hold the work it touches, and carry on with the rest.
 - When reality disagrees with the plan, revise it in its home instead of drifting from it quietly.
-- **Acceptance check.** Before calling the work done, post it in the plan's home: the *Goal* table (`compound-v:review`) across all the goal's PRs, each row's evidence a link a reader can open, with a tally as its verdict ("7 met, 1 not shown"). A `not met` row is fixed, or the restatement revised, first.
+- **Acceptance check.** For a Change, Feature or Product goal, before calling the work done, post it in the plan's home: the *Goal* table (`compound-v:review`) across all the goal's PRs, each row's evidence a link a reader can open, with a tally as its verdict ("7 met, 1 not shown"). A `not met` row is fixed, or the restatement revised, first.
 - Finish by saying where to see it working: the preview or command, what to look at, and the edge cases worth trying.
