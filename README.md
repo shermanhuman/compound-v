@@ -1,5 +1,8 @@
 # Compound V
 
+> [!IMPORTANT]
+> **Retired (2026-11).** Compound V's method lives on in the owner's factory plugin (Sugarhouse), written for its board directly. This repository is frozen and archived, and its marketplace lists no plugins. Cartographer and brandkit install from their own repositories' marketplaces: `claude plugin marketplace add shermanhuman/cartographer`, `claude plugin marketplace add shermanhuman/brandkit`.
+
 A plan-and-review method for Claude Code and Codex, packaged as a plugin. Work is planned with a decisions log, checked by reviewers who haven't seen it before, and merged into the base branch your rules name, by you or, where your rules allow, by the agent that wrote it. Most of it exists because something specific went wrong without it; each step below says what.
 
 ## The workflow

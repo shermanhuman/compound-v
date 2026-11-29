@@ -4,45 +4,6 @@
     "name": "Sherman Boyd",
     "url": "https://github.com/shermanhuman"
   },
-  "description": "Compound V, Grugg, Cartographer and brandkit plugins for Claude Code and Codex.",
-  "plugins": [
-    {
-      "name": "compound-v",
-      "description": "Next-project pick, plan format, interrogation of open decisions, plan review, code review with light and instructions passes, follow-up rounds, the review loop, pull requests and releases.",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/shermanhuman/compound-v.git",
-        "ref": "main"
-      }
-    },
-    {
-      "name": "grugg",
-      "description": "Terse communication mode and formatters, opt-in.",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/shermanhuman/grugg.git",
-        "ref": "main"
-      }
-    },
-    {
-      "name": "cartographer",
-      "description": "Multi-repo system map over MCP: callers, impact, schema, cross-repo links. Uses the cartographer binary on PATH, or fetches it with mise.",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/shermanhuman/cartographer.git",
-        "path": "./agent-plugin",
-        "ref": "main"
-      }
-    },
-    {
-      "name": "brandkit",
-      "description": "Brand and design skills on brandkit packages (DTCG brand tokens; UI as three checked mockups, a pick, a build and a screenshot review), plus an edit-time brand lint hook. Uses the brandkit binary on PATH, or finds it with mise. Claude Code only for now.",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/shermanhuman/brandkit.git",
-        "path": "./agent-plugin",
-        "ref": "main"
-      }
-    }
-  ]
+  "description": "Retired: compound-v and grugg live on in the sugarhouse plugin; cartographer and brandkit have their own marketplaces. This marketplace lists nothing.",
+  "plugins": []
 }
